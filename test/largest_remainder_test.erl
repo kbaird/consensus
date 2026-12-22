@@ -15,6 +15,7 @@ largest_remainder_test_() ->
     [
         fun largest_remainder_basic_case/0,
         fun largest_remainder_2023_hessian_state_parliament_case/0,
+        fun largest_remainder_2026_berlin_state_parliament_case/0,
         fun largest_remainder_2026_saxony_anhalt_state_parliament_case/0,
         fun largest_remainder_max_seats_case/0,
         fun largest_remainder_wikipedia_eleven_seat_case/0
@@ -67,6 +68,37 @@ largest_remainder_2023_hessian_state_parliament_case() ->
     rankings_test_helpers:assert_seats(
         Rankings, 133,
         #{cdu => 52, afd => 28, spd => 23, grn => 22, fdp => 8}),
+    ?assertEqual(5, map_size(rankings_test_helpers:seats_by_name(Rankings))).
+
+% https://en.wikipedia.org/wiki/2026_Berlin_state_election
+% Berlin's Abgeordnetenhaus has 130 base seats allocated by Hare-Niemeyer among
+% lists with at least 5% of valid second votes; overhang and leveling seats grew
+% it to 153 in 2026, and the final statewide Hare-Niemeyer apportionment
+% reproduces the official totals.
+largest_remainder_2026_berlin_state_parliament_case() ->
+    Votes     = [
+                 {lnk, 468391},
+                 {cdu, 342746},
+                 {afd, 296718},
+                 {grn, 260896},
+                 {spd, 221116},
+                 {bsw, 86350},
+                 {fdp, 46384},
+                 {tierschutzpartei, 38678},
+                 {volt, 37950},
+                 {partei, 13349},
+                 {pdf, 5700},
+                 {oedp, 2560},
+                 {dkp, 2051},
+                 {du, 1518},
+                 {sgp, 663},
+                 {heimat, 521},
+                 {b_stern, 81}
+                ],
+    Rankings  = consensus:largest_remainder_rankings(Votes, 153, 0.05),
+    rankings_test_helpers:assert_seats(
+        Rankings, 153,
+        #{lnk => 45, cdu => 33, afd => 29, grn => 25, spd => 21}),
     ?assertEqual(5, map_size(rankings_test_helpers:seats_by_name(Rankings))).
 
 % https://en.wikipedia.org/wiki/2026_Saxony-Anhalt_state_election
