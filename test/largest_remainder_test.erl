@@ -4,14 +4,18 @@
 -include_lib("eunit/include/eunit.hrl").
 
 % https://en.wikipedia.org/wiki/Largest_remainder_method
-% Also called Hare-Niemeyer (https://www.bundeswahlleiterin.de/en/service/glossar/h/hare-niemeyer.html)
-% Presently, the seats in the Länder parliaments of Berlin, Brandenburg, Hessen, Mecklenburg-Vorpommern,
-% Rheinland-Pfalz, Sachsen-Anhalt and Thüringen are distributed according to the system of Hare/Niemeyer
-% (in Nordrhein-Westfalen until the latest election to the Land parliament in 2005).
+% Also called Hare-Niemeyer
+% (https://www.bundeswahlleiterin.de/en/service/glossar/h/hare-niemeyer.html)
+% Presently, the seats in the Länder parliaments of Berlin, Brandenburg,
+% Hessen, Mecklenburg-Vorpommern, Rheinland-Pfalz, Sachsen-Anhalt and
+% Thüringen are distributed according to the system of Hare/Niemeyer
+% (in Nordrhein-Westfalen until the latest election to the Land parliament
+% in 2005).
 largest_remainder_test_() ->
     [
         fun largest_remainder_basic_case/0,
         fun largest_remainder_2026_saxony_anhalt_state_parliament_case/0,
+        fun largest_remainder_2023_hessian_state_parliament_case/0,
         fun largest_remainder_max_seats_case/0,
         fun largest_remainder_wikipedia_eleven_seat_case/0
     ].
@@ -57,6 +61,41 @@ largest_remainder_2026_saxony_anhalt_state_parliament_case() ->
         Rankings, 83,
         #{afd => 39, cdu => 15, spd => 8, grn => 8, lnk => 8, bsw => 5}),
     ?assertEqual(6, map_size(rankings_test_helpers:seats_by_name(Rankings))).
+
+% https://en.wikipedia.org/wiki/2023_Hessian_state_election
+% Hessen's Landtag has 110 base seats allocated by Hare-Niemeyer among lists
+% with at least 5% of valid party-list votes; overhang and leveling seats grew
+% it to 133 in 2023 (9 CDU overhang, 14 leveling), and the final statewide
+% Hare-Niemeyer apportionment reproduces the official totals.
+largest_remainder_2023_hessian_state_parliament_case() ->
+    Votes     = [
+                 {cdu, 972876},
+                 {grn, 416035},
+                 {spd, 424587},
+                 {afd, 518763},
+                 {fdp, 141644},
+                 {lnk, 86842},
+                 {fw, 98283},
+                 {tierschutzpartei, 43341},
+                 {partei, 23678},
+                 {piraten, 8618},
+                 {oedp, 5906},
+                 {verjuengungsforschung, 1506},
+                 {v_partei, 9472},
+                 {pdh, 4262},
+                 {abg, 4442},
+                 {appd, 1929},
+                 {die_basis, 13707},
+                 {dkp, 2229},
+                 {die_neue_mitte, 1369},
+                 {volt, 27612},
+                 {klimaliste, 6212}
+                ],
+    Rankings  = consensus:largest_remainder_rankings(Votes, 133, 0.05),
+    rankings_test_helpers:assert_seats(
+        Rankings, 133,
+        #{cdu => 52, afd => 28, spd => 23, grn => 22, fdp => 8}),
+    ?assertEqual(5, map_size(rankings_test_helpers:seats_by_name(Rankings))).
 
 % https://en.wikipedia.org/wiki/Largest_remainder_method#Examples
 % The 11-seat Hare-quota worked example; 8 seats come from the integer parts
