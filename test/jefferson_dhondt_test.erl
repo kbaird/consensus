@@ -15,7 +15,8 @@ jefferson_dhondt_test_() ->
         fun jefferson_dhondt_2024_san_marino_case/0,
         fun jefferson_dhondt_2026_danish_general_election_case/0,
         fun jefferson_dhondt_2026_faroe_islands_case/0,
-        fun jefferson_dhondt_2026_greenland_case/0
+        fun jefferson_dhondt_2026_greenland_case/0,
+        fun jefferson_dhondt_2026_israeli_legislative_election_case/0
     ].
 
 jefferson_dhondt_basic_case() ->
@@ -171,6 +172,42 @@ jefferson_dhondt_2026_danish_general_election_case() ->
     ?assert(maps:get(mod, SeatsByName) > 12 andalso maps:get(mod, SeatsByName) < 15),
     ?assert(maps:get(alt, SeatsByName) > 3  andalso maps:get(alt, SeatsByName) < 6),
     ?assert(maps:get(cp,  SeatsByName) > 2  andalso maps:get(cp,  SeatsByName) < 5).
+
+% https://en.wikipedia.org/wiki/2026_Israeli_legislative_election
+% The official 2026 Israeli result is decided by nationwide D'Hondt with a 3.25%
+% threshold and Bader-Ofer surplus-vote agreements; plain nationwide D'Hondt
+% misallocates one seat (Ra'am/Shas), so this models the two-pass apparentment
+% (alliance totals, then within-alliance allocation) with the existing API.
+jefferson_dhondt_2026_israeli_legislative_election_case() ->
+    AllianceVotes = [
+        {likud_rzp,     1167591 + 290549},
+        {yashar_dem,     913629 + 366278},
+        {together_yb,    532018 + 337450},
+        {joint_raam,     500755 + 337720},
+        {shas_utj,       299533 + 312632},
+        {otzma_yehudit,  326793}
+    ],
+    AllianceRankings = consensus:jefferson_dhondt_rankings(AllianceVotes, 120, 0.0325),
+    SeatsByAlliance  = rankings_test_helpers:seats_by_name(AllianceRankings),
+    Rankings = lists:sort(lists:flatten([
+        consensus:jefferson_dhondt_rankings([{likud, 1167591}, {rzp_zehut, 290549}],
+                                            maps:get(likud_rzp, SeatsByAlliance)),
+        consensus:jefferson_dhondt_rankings([{yashar, 913629}, {democrats, 366278}],
+                                            maps:get(yashar_dem, SeatsByAlliance)),
+        consensus:jefferson_dhondt_rankings([{together, 532018}, {yisrael_beiteinu, 337450}],
+                                            maps:get(together_yb, SeatsByAlliance)),
+        consensus:jefferson_dhondt_rankings([{joint_list, 500755}, {raam, 337720}],
+                                            maps:get(joint_raam, SeatsByAlliance)),
+        consensus:jefferson_dhondt_rankings([{shas, 299533}, {utj, 312632}],
+                                            maps:get(shas_utj, SeatsByAlliance)),
+        consensus:jefferson_dhondt_rankings([{otzma_yehudit, 326793}],
+                                            maps:get(otzma_yehudit, SeatsByAlliance))
+    ])),
+    rankings_test_helpers:assert_seats(
+        Rankings, 120,
+        #{likud => 27, yashar => 21, together => 12, joint_list => 11, democrats => 8,
+          raam => 8, yisrael_beiteinu => 7, otzma_yehudit => 7, utj => 7, shas => 6,
+          rzp_zehut => 6}).
 
 % https://en.wikipedia.org/wiki/2023_Argentine_general_election
 % The Chamber of Deputies elects 130 of its 257 members by d'Hondt in the 24
