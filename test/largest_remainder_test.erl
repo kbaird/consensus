@@ -14,8 +14,8 @@
 largest_remainder_test_() ->
     [
         fun largest_remainder_basic_case/0,
-        fun largest_remainder_2026_saxony_anhalt_state_parliament_case/0,
         fun largest_remainder_2023_hessian_state_parliament_case/0,
+        fun largest_remainder_2026_saxony_anhalt_state_parliament_case/0,
         fun largest_remainder_max_seats_case/0,
         fun largest_remainder_wikipedia_eleven_seat_case/0
     ].
@@ -33,34 +33,6 @@ largest_remainder_basic_case() ->
     Rankings = consensus:largest_remainder_rankings(Votes, 8),
     assert_default_threshold(Votes, 8),
     ?assertEqual([{a, 3, 3.47}, {b, 3, 2.78}, {c, 1, 1.04}, {d, 1, 0.69}], Rankings).
-
-% https://en.wikipedia.org/wiki/2026_Saxony-Anhalt_state_election
-% The Landtag has 83 seats, with a 5% threshold of valid second votes and no
-% overhang seats in 2026, so a statewide Hare-Niemeyer apportionment of the
-% party-list votes reproduces the official totals.
-largest_remainder_2026_saxony_anhalt_state_parliament_case() ->
-    Votes     = [
-                 {afd, 576037},
-                 {cdu, 226622},
-                 {spd, 122303},
-                 {grn, 117498},
-                 {lnk, 112541},
-                 {bsw, 69291},
-                 {fdp, 33969},
-                 {fw, 15430},
-                 {tierschutzpartei, 14356},
-                 {gartenpartei, 7482},
-                 {tierschutzallianz, 7283},
-                 {volt, 4339},
-                 {partei, 3487},
-                 {pdf, 2778},
-                 {die_basis, 1899}
-                ],
-    Rankings  = consensus:largest_remainder_rankings(Votes, 83, 0.05),
-    rankings_test_helpers:assert_seats(
-        Rankings, 83,
-        #{afd => 39, cdu => 15, spd => 8, grn => 8, lnk => 8, bsw => 5}),
-    ?assertEqual(6, map_size(rankings_test_helpers:seats_by_name(Rankings))).
 
 % https://en.wikipedia.org/wiki/2023_Hessian_state_election
 % Hessen's Landtag has 110 base seats allocated by Hare-Niemeyer among lists
@@ -96,6 +68,34 @@ largest_remainder_2023_hessian_state_parliament_case() ->
         Rankings, 133,
         #{cdu => 52, afd => 28, spd => 23, grn => 22, fdp => 8}),
     ?assertEqual(5, map_size(rankings_test_helpers:seats_by_name(Rankings))).
+
+% https://en.wikipedia.org/wiki/2026_Saxony-Anhalt_state_election
+% The Landtag has 83 seats, with a 5% threshold of valid second votes and no
+% overhang seats in 2026, so a statewide Hare-Niemeyer apportionment of the
+% party-list votes reproduces the official totals.
+largest_remainder_2026_saxony_anhalt_state_parliament_case() ->
+    Votes     = [
+                 {afd, 576037},
+                 {cdu, 226622},
+                 {spd, 122303},
+                 {grn, 117498},
+                 {lnk, 112541},
+                 {bsw, 69291},
+                 {fdp, 33969},
+                 {fw, 15430},
+                 {tierschutzpartei, 14356},
+                 {gartenpartei, 7482},
+                 {tierschutzallianz, 7283},
+                 {volt, 4339},
+                 {partei, 3487},
+                 {pdf, 2778},
+                 {die_basis, 1899}
+                ],
+    Rankings  = consensus:largest_remainder_rankings(Votes, 83, 0.05),
+    rankings_test_helpers:assert_seats(
+        Rankings, 83,
+        #{afd => 39, cdu => 15, spd => 8, grn => 8, lnk => 8, bsw => 5}),
+    ?assertEqual(6, map_size(rankings_test_helpers:seats_by_name(Rankings))).
 
 % https://en.wikipedia.org/wiki/Largest_remainder_method#Examples
 % The 11-seat Hare-quota worked example; 8 seats come from the integer parts
