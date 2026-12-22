@@ -13,6 +13,9 @@
     jefferson_dhondt_rankings/2,
     jefferson_dhondt_rankings/3,
     jefferson_dhondt_rankings/4,
+    largest_remainder_rankings/2,
+    largest_remainder_rankings/3,
+    largest_remainder_rankings/4,
     webster_sainte_lague_rankings/2,
     webster_sainte_lague_rankings/3,
     webster_sainte_lague_mmp_rankings/4
@@ -65,6 +68,15 @@ jefferson_dhondt_rankings(Votes, NumberOfSeats, Threshold) ->
 
 jefferson_dhondt_rankings(Votes, NumberOfSeats, Threshold, MaxSeatsByName) ->
     party_list_election:jefferson_dhondt_rankings(Votes, NumberOfSeats, Threshold, MaxSeatsByName).
+
+largest_remainder_rankings(Votes, NumberOfSeats) ->
+    largest_remainder_rankings(Votes, NumberOfSeats, 0.0).
+
+largest_remainder_rankings(Votes, NumberOfSeats, Threshold) ->
+    party_list_election:largest_remainder_rankings(Votes, NumberOfSeats, Threshold).
+
+largest_remainder_rankings(Votes, NumberOfSeats, Threshold, MaxSeatsByName) ->
+    party_list_election:largest_remainder_rankings(Votes, NumberOfSeats, Threshold, MaxSeatsByName).
 
 webster_sainte_lague_rankings(Votes, NumberOfSeats) ->
     webster_sainte_lague_rankings(Votes, NumberOfSeats, 0.0).
