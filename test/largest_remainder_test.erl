@@ -15,6 +15,7 @@ largest_remainder_test_() ->
     [
         fun largest_remainder_basic_case/0,
         fun largest_remainder_2023_hessian_state_parliament_case/0,
+        fun largest_remainder_2024_brandenburg_state_parliament_case/0,
         fun largest_remainder_2026_berlin_state_parliament_case/0,
         fun largest_remainder_2026_saxony_anhalt_state_parliament_case/0,
         fun largest_remainder_max_seats_case/0,
@@ -69,6 +70,35 @@ largest_remainder_2023_hessian_state_parliament_case() ->
         Rankings, 133,
         #{cdu => 52, afd => 28, spd => 23, grn => 22, fdp => 8}),
     ?assertEqual(5, map_size(rankings_test_helpers:seats_by_name(Rankings))).
+
+% https://en.wikipedia.org/wiki/2024_Brandenburg_state_election
+% Brandenburg's Landtag has 88 seats allocated by Hare-Niemeyer among lists with
+% at least 5% of valid second votes or one constituency seat. No party qualified
+% by constituency seat alone and there were no overhang or leveling seats in
+% 2024, so a statewide Hare-Niemeyer apportionment reproduces the official
+% totals.
+largest_remainder_2024_brandenburg_state_parliament_case() ->
+    Votes     = [
+                 {spd, 463800},
+                 {afd, 438904},
+                 {bsw, 202421},
+                 {cdu, 181716},
+                 {grn, 62057},
+                 {lnk, 44706},
+                 {bvb_fw, 38573},
+                 {tierschutzpartei, 30041},
+                 {plus, 13584},
+                 {fdp, 12475},
+                 {dlw, 6633},
+                 {wu, 3878},
+                 {iii_weg, 1810},
+                 {dkp, 1021}
+                ],
+    Rankings  = consensus:largest_remainder_rankings(Votes, 88, 0.05),
+    rankings_test_helpers:assert_seats(
+        Rankings, 88,
+        #{spd => 32, afd => 30, bsw => 14, cdu => 12}),
+    ?assertEqual(4, map_size(rankings_test_helpers:seats_by_name(Rankings))).
 
 % https://en.wikipedia.org/wiki/2026_Berlin_state_election
 % Berlin's Abgeordnetenhaus has 130 base seats allocated by Hare-Niemeyer among
