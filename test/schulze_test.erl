@@ -15,21 +15,21 @@ schulze_test_() ->
     ].
 
 schulze_ex1_winner_case() ->
-    Winner = consensus:condorcet_winner(schulze_ex1_ballots()),
+    Winner = consensus:schulze_winner(schulze_ex1_ballots()),
     ?assertEqual(e, Winner).
 
 schulze_ex1_rankings_case() ->
-    Rankings = consensus:condorcet_rankings(schulze_ex1_ballots()),
+    Rankings = consensus:schulze_rankings(schulze_ex1_ballots()),
     ?assertEqual([e, a, c, b, d], Rankings).
 
 schulze_ex2_winner_case() ->
-    Winner = consensus:condorcet_winner(schulze_ex2_ballots()),
-    Winner = consensus:condorcet_winner(schulze_ex2_ballots(partial)),
+    Winner = consensus:schulze_winner(schulze_ex2_ballots()),
+    Winner = consensus:schulze_winner(schulze_ex2_ballots(partial)),
     ?assertEqual(d, Winner).
 
 schulze_ex2_rankings_case() ->
-    Rankings = consensus:condorcet_rankings(schulze_ex2_ballots()),
-    Rankings = consensus:condorcet_rankings(schulze_ex2_ballots(partial)),
+    Rankings = consensus:schulze_rankings(schulze_ex2_ballots()),
+    Rankings = consensus:schulze_rankings(schulze_ex2_ballots(partial)),
     ?assertEqual([d, a, c, b], Rankings).
 
 %%% PRIVATE FUNCTIONS

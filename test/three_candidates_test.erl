@@ -14,9 +14,9 @@ three_candidates_test_() ->
 
 three_candidates_one_voter_case() ->
     Ballot = ballot:make([a, b, c]),
-    Winner = consensus:condorcet_winner([Ballot]),
+    Winner = consensus:schulze_winner([Ballot]),
     ?assertEqual(a, Winner),
-    Rankings = consensus:condorcet_rankings([Ballot]),
+    Rankings = consensus:schulze_rankings([Ballot]),
     ?assertEqual([a, b, c], Rankings).
 
 three_candidates_majority_case() ->
@@ -26,24 +26,24 @@ three_candidates_majority_case() ->
     Ballot4  = ballot:make([b, a, c]),
     Ballot5  = ballot:make([a, c, b]),
     Ballots  = [Ballot1, Ballot2, Ballot3, Ballot4, Ballot5],
-    Winner   = consensus:condorcet_winner(Ballots),
+    Winner   = consensus:schulze_winner(Ballots),
     ?assertEqual(a, Winner),
-    Rankings = consensus:condorcet_rankings(Ballots),
+    Rankings = consensus:schulze_rankings(Ballots),
     ?assertEqual([a, c, b], Rankings).
 
 three_candidates_divergent_case() ->
     Ballots = weighted([{499, abc_ballot()}, {3, bca_ballot()}, {498, cba_ballot()}]),
-    ?assertEqual(b, consensus:condorcet_winner(Ballots)).
+    ?assertEqual(b, consensus:schulze_winner(Ballots)).
 
 three_candidates_condorcet_over_borda_case() ->
     % https://en.wikipedia.org/wiki/Condorcet_criterion#Borda_count
     Ballots = weighted([{3, abc_ballot()}, {2, bca_ballot()}]),
-    ?assertEqual(a, consensus:condorcet_winner(Ballots)).
+    ?assertEqual(a, consensus:schulze_winner(Ballots)).
 
 three_candidates_condorcet_over_irv_case() ->
     % https://en.wikipedia.org/wiki/Condorcet_criterion#Instant-runoff_voting
     Ballots = weighted([{35, abc_ballot()}, {34, cba_ballot()}, {31, bca_ballot()}]),
-    ?assertEqual(b, consensus:condorcet_winner(Ballots)).
+    ?assertEqual(b, consensus:schulze_winner(Ballots)).
 
 %%% PRIVATE FUNCTIONS
 

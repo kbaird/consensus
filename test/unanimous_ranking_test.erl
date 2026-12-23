@@ -17,9 +17,9 @@ unanimous_rankings() ->
 
 assert_unanimous_ranking(Ranking) ->
     Ballots  = lists:map(fun ballot:make/1, lists:duplicate(4, Ranking)),
-    Winner   = consensus:condorcet_winner(Ballots),
+    Winner   = consensus:schulze_winner(Ballots),
     ?assertEqual(hd(Ranking), Winner),
-    Rankings = consensus:condorcet_rankings(Ballots),
+    Rankings = consensus:schulze_rankings(Ballots),
     ?assertEqual(Ranking, Rankings).
 
 unanimous_ranking_description(Ranking) ->

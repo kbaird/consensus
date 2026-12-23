@@ -11,14 +11,14 @@ two_candidates_test_() ->
 
 two_candidates_one_voter_case() ->
     Ballot = ballot:make([a, b]),
-    Winner = consensus:condorcet_winner([Ballot]),
+    Winner = consensus:schulze_winner([Ballot]),
     ?assertEqual(a, Winner).
 
 two_candidates_majority_case() ->
     Ballot1 = ballot:make([b, a]),
     Ballot2 = ballot:make([a, b]),
     Ballots = [Ballot1, Ballot2, Ballot2],
-    Winner  = consensus:condorcet_winner(Ballots),
+    Winner  = consensus:schulze_winner(Ballots),
     ?assertEqual(a, Winner).
 
 %%% PRIVATE FUNCTIONS

@@ -13,15 +13,15 @@ tn_capital_test_() ->
     ].
 
 tn_capital_winner_case() ->
-    Winner = consensus:condorcet_winner(tn_ballots()),
+    Winner = consensus:schulze_winner(tn_ballots()),
     ?assertEqual(nashville, Winner).
 
 tn_capital_rankings_case() ->
-    Rankings = consensus:condorcet_rankings(tn_ballots()),
+    Rankings = consensus:schulze_rankings(tn_ballots()),
     ?assertEqual([nashville, chattanooga, knoxville, memphis], Rankings).
 
 tn_capital_rankings_modified_case() ->
-    Rankings = consensus:condorcet_rankings(tn_ballots(modified)),
+    Rankings = consensus:schulze_rankings(tn_ballots(modified)),
     ?assertEqual([chattanooga, nashville, knoxville, memphis], Rankings).
 
 %%% PRIVATE FUNCTIONS

@@ -10,6 +10,6 @@ one_candidate_test_() ->
 
 one_candidate_one_voter_case() ->
     Ballot = ballot:make([a]),
-    Winner = consensus:condorcet_winner([Ballot]),
+    Winner = consensus:schulze_winner([Ballot]),
     ?assertEqual(a, Winner).
 

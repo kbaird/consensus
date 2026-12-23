@@ -5,8 +5,6 @@
     borda_rankings/2,
     cabinet_composition/2,
     cabinet_composition/3,
-    condorcet_rankings/1,
-    condorcet_winner/1,
     droop_winners/2,
     effective_num_parties/1,
     gallagher_index/1,
@@ -16,6 +14,10 @@
     largest_remainder_rankings/2,
     largest_remainder_rankings/3,
     largest_remainder_rankings/4,
+    ranked_pairs_rankings/1,
+    ranked_pairs_winner/1,
+    schulze_rankings/1,
+    schulze_winner/1,
     webster_sainte_lague_rankings/2,
     webster_sainte_lague_rankings/3,
     webster_sainte_lague_mmp_rankings/4
@@ -34,12 +36,6 @@ cabinet_composition(Label, SeatShares) ->
 
 cabinet_composition(Label, SeatShares, AllPartyNames) ->
     consensus_cabinet:compose(Label, SeatShares, AllPartyNames).
-
-condorcet_rankings(Ballots) ->
-    condorcet_election:rankings(Ballots).
-
-condorcet_winner(Ballots) ->
-    condorcet_election:winner(Ballots).
 
 droop_winners(SeatsCount, Ballots) ->
     droop_election:winners(SeatsCount, Ballots).
@@ -77,6 +73,18 @@ largest_remainder_rankings(Votes, NumberOfSeats, Threshold) ->
 
 largest_remainder_rankings(Votes, NumberOfSeats, Threshold, MaxSeatsByName) ->
     party_list_election:largest_remainder_rankings(Votes, NumberOfSeats, Threshold, MaxSeatsByName).
+
+ranked_pairs_rankings(Ballots) ->
+    ranked_pairs_election:rankings(Ballots).
+
+ranked_pairs_winner(Ballots) ->
+    ranked_pairs_election:winner(Ballots).
+
+schulze_rankings(Ballots) ->
+    schulze_election:rankings(Ballots).
+
+schulze_winner(Ballots) ->
+    schulze_election:winner(Ballots).
 
 webster_sainte_lague_rankings(Votes, NumberOfSeats) ->
     webster_sainte_lague_rankings(Votes, NumberOfSeats, 0.0).
