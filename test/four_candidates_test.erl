@@ -19,7 +19,7 @@ four_candidates_divergent_case() ->
         lists:duplicate(16, Ballot3),
         lists:duplicate(35, Ballot4)
     ]),
-    Rankings = consensus:condorcet_rankings(Ballots),
+    Rankings = consensus:schulze_rankings(Ballots),
     ?assertEqual([b, c, a], Rankings).
 
 %%% PRIVATE FUNCTIONS

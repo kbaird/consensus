@@ -23,7 +23,7 @@ make_partisan_case() ->
 rank_single_candidate_case() ->
     Solo = candidate:make(solo),
     ?assertEqual([solo],
-                 lists:map(fun candidate:name/1, candidate:rank(#{ Solo => #{} }))).
+                 lists:map(fun candidate:name/1, candidate:schulze_rank(#{ Solo => #{} }))).
 
 %%% PRIVATE FUNCTIONS
 

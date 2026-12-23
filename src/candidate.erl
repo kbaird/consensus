@@ -6,7 +6,7 @@
     is_candidate/1,
     name/1,
     party/1,
-    rank/1
+    schulze_rank/1
 ]).
 
 -include("include/elections.hrl").
@@ -30,11 +30,11 @@ name(#candidate{name = Name}) -> Name.
 -spec party(candidate()) -> party_name().
 party(#candidate{party = Party}) -> Party.
 
--spec rank(preferences()) -> [candidate(), ...].
-rank(Prefs) ->
+-spec schulze_rank(preferences()) -> [candidate(), ...].
+schulze_rank(Prefs) ->
     case maps:size(Prefs) of
         1 -> maps:keys(Prefs);
-        _ -> schulze_rank(Prefs)
+        _ -> schulze_rank_paths(Prefs)
     end.
 
 %%====================================================================
@@ -42,8 +42,8 @@ rank(Prefs) ->
 %%====================================================================
 
 % Cf. https://wiki.electorama.com/wiki/Schulze_method#Implementation
--spec schulze_rank(preferences()) -> [candidate(), ...].
-schulze_rank(Prefs) ->
+-spec schulze_rank_paths(preferences()) -> [candidate(), ...].
+schulze_rank_paths(Prefs) ->
     PathStrengths = floyd_warshall:widest_paths(Prefs),
     Lst           = maps:to_list(PathStrengths),
     Sorted        = lists:sort(fun schulze_sorter/2, Lst),
