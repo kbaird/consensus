@@ -16,6 +16,7 @@ largest_remainder_test_() ->
         fun largest_remainder_basic_case/0,
         fun largest_remainder_2023_hessian_state_parliament_case/0,
         fun largest_remainder_2024_brandenburg_state_parliament_case/0,
+        fun largest_remainder_2024_thuringian_state_parliament_case/0,
         fun largest_remainder_2026_berlin_state_parliament_case/0,
         fun largest_remainder_2026_saxony_anhalt_state_parliament_case/0,
         fun largest_remainder_max_seats_case/0,
@@ -99,6 +100,35 @@ largest_remainder_2024_brandenburg_state_parliament_case() ->
         Rankings, 88,
         #{spd => 32, afd => 30, bsw => 14, cdu => 12}),
     ?assertEqual(4, map_size(rankings_test_helpers:seats_by_name(Rankings))).
+
+% https://en.wikipedia.org/wiki/2024_Thuringian_state_election
+% The Landtag has 88 seats allocated by Hare-Niemeyer among lists with at least
+% 5% of valid second votes, and there were no overhang or leveling seats in
+% 2024, so a statewide Hare-Niemeyer apportionment reproduces the official
+% totals.
+largest_remainder_2024_thuringian_state_parliament_case() ->
+    Votes     = [
+                 {afd, 396704},
+                 {cdu, 285141},
+                 {bsw, 190448},
+                 {lnk, 157641},
+                 {spd, 73088},
+                 {grn, 38289},
+                 {fw, 15371},
+                 {fdp, 13582},
+                 {apft, 12113},
+                 {wu, 6780},
+                 {familie, 5722},
+                 {bd, 5508},
+                 {piraten, 3718},
+                 {oedp, 2389},
+                 {mlpd, 1342}
+                ],
+    Rankings  = consensus:largest_remainder_rankings(Votes, 88, 0.05),
+    rankings_test_helpers:assert_seats(
+        Rankings, 88,
+        #{afd => 32, cdu => 23, bsw => 15, lnk => 12, spd => 6}),
+    ?assertEqual(5, map_size(rankings_test_helpers:seats_by_name(Rankings))).
 
 % https://en.wikipedia.org/wiki/2026_Berlin_state_election
 % Berlin's Abgeordnetenhaus has 130 base seats allocated by Hare-Niemeyer among
