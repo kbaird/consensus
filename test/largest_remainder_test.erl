@@ -7,10 +7,13 @@
 % Also called Hare-Niemeyer
 % (https://www.bundeswahlleiterin.de/en/service/glossar/h/hare-niemeyer.html)
 % Presently, the seats in the Länder parliaments of Berlin, Brandenburg,
-% Hessen, Mecklenburg-Vorpommern, Rheinland-Pfalz, Sachsen-Anhalt and
-% Thüringen are distributed according to the system of Hare/Niemeyer
-% (in Nordrhein-Westfalen until the latest election to the Land parliament
-% in 2005).
+% Hessen, Mecklenburg-Vorpommern, Sachsen-Anhalt and Thüringen are distributed
+% according to the system of Hare/Niemeyer (in Nordrhein-Westfalen until the
+% latest election to the Land parliament in 2005).
+% Rheinland-Pfalz used Hare/Niemeyer until the 2011 Landtag election and has
+% used Sainte-Laguë/Schepers since then (official RLP election site,
+% wahlen.rlp.de); the Bundeswahlleiter Hare/Niemeyer glossary (last update
+% 17 July 2026) still erroneously lists Rheinland-Pfalz.
 largest_remainder_test_() ->
     [
         fun largest_remainder_basic_case/0,
