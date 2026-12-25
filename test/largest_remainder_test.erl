@@ -17,6 +17,7 @@ largest_remainder_test_() ->
         fun largest_remainder_2023_hessian_state_parliament_case/0,
         fun largest_remainder_2024_brandenburg_state_parliament_case/0,
         fun largest_remainder_2026_berlin_state_parliament_case/0,
+        fun largest_remainder_2026_mecklenburg_vorpommern_state_parliament_case/0,
         fun largest_remainder_2026_saxony_anhalt_state_parliament_case/0,
         fun largest_remainder_max_seats_case/0,
         fun largest_remainder_wikipedia_eleven_seat_case/0
@@ -130,6 +131,38 @@ largest_remainder_2026_berlin_state_parliament_case() ->
         Rankings, 153,
         #{lnk => 45, cdu => 33, afd => 29, grn => 25, spd => 21}),
     ?assertEqual(5, map_size(rankings_test_helpers:seats_by_name(Rankings))).
+
+% https://en.wikipedia.org/wiki/2026_Mecklenburg-Vorpommern_state_election
+% The Landtag has 71 seats, with a 5% threshold of valid second votes and no
+% overhang or leveling seats in 2026, so a statewide Hare-Niemeyer
+% apportionment of the party-list votes reproduces the official totals.
+largest_remainder_2026_mecklenburg_vorpommern_state_parliament_case() ->
+    Votes     = [
+                 {spd, 360396},
+                 {afd, 388050},
+                 {cdu, 49628},
+                 {lnk, 66381},
+                 {grn, 57577},
+                 {fdp, 10419},
+                 {tierschutzpartei, 11121},
+                 {fw, 3827},
+                 {partei, 2768},
+                 {piraten, 1983},
+                 {oedp, 967},
+                 {buendnis_c, 821},
+                 {bsw, 49129},
+                 {handwerker, 4797},
+                 {kpd, 815},
+                 {pdf, 936},
+                 {team_freiheit, 2551},
+                 {volt, 1906},
+                 {wld, 1251}
+                ],
+    Rankings  = consensus:largest_remainder_rankings(Votes, 71, 0.05),
+    rankings_test_helpers:assert_seats(
+        Rankings, 71,
+        #{spd => 29, afd => 32, lnk => 5, grn => 5}),
+    ?assertEqual(4, map_size(rankings_test_helpers:seats_by_name(Rankings))).
 
 % https://en.wikipedia.org/wiki/2026_Saxony-Anhalt_state_election
 % The Landtag has 83 seats, with a 5% threshold of valid second votes and no
